@@ -22,6 +22,10 @@ LINE = (
 def main() -> None:
     if "\n" in LINE or not 1 <= len(LINE) <= 280:
         raise ValueError("LINE must be a single line of 1-280 characters")
+    # A placard sentence is exactly one sentence: a single terminal period
+    # and no earlier full stop, so a stray period cannot slip in unnoticed.
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise ValueError("LINE must contain exactly one period, at the end")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
